@@ -1,0 +1,204 @@
+id_venda,data_venda,produto,categoria,quantidade,preco_unitario,forma_pagamento
+1,2026-11-01,Feijao 1kg,Mercearia,1,8.49,debito
+2,2026-11-01,Leite 1L,Laticinios,2,5.29,credito
+3,2026-11-01,Feijao 1kg,Mercearia,6,8.49,pix
+4,2026-11-01,Refrigerante 2L,Bebidas,4,9.49,pix
+5,2026-11-01,Arroz 5kg,Mercearia,1,28.90,credito
+6,2026-11-01,Leite 1L,Laticinios,5,5.29,pix
+7,2026-11-01,Sabao em po 1kg,Limpeza,2,14.90,dinheiro
+8,2026-11-02,Leite 1L,Laticinios,4,5.29,debito
+9,2026-11-02,Arroz 5kg,Mercearia,2,28.90,dinheiro
+10,2026-11-02,Banana kg,Hortifruti,3,6.99,credito
+11,2026-11-02,Leite 1L,Laticinios,3,5.29,pix
+12,2026-11-02,Feijao 1kg,Mercearia,4,8.49,pix
+13,2026-11-02,Banana kg,,3,6.99,debito
+14,2026-11-02,Arroz 5kg,Mercearia,6,28.90,dinheiro
+15,2026-11-03,Sabao em po 1kg,Limpeza,1,14.90,dinheiro
+16,2026-11-03,Feijao 1kg,Mercearia,5,8.49,debito
+17,2026-11-03,Refrigerante 2L,Bebidas,3,9.49,credito
+18,2026-11-03,Feijao 1kg,Mercearia,1,8.49,credito
+19,2026-11-03,Queijo 500g,Laticinios,1,24.50,credito
+20,2026-11-03,Feijao 1kg,Mercearia,4,8.49,debito
+21,2026-11-04,Detergente,Limpeza,6,2.79,debito
+22,2026-11-04,Cafe 500g,Mercearia,3,19.90,
+23,2026-11-04,Leite 1L,Laticinios,6,5.29,debito
+24,2026-11-04,Feijao 1kg,Mercearia,5,8.49,credito
+25,2026-11-04,Sabao em po 1kg,Limpeza,6,14.90,credito
+26,2026-11-04,Cafe 500g,Mercearia,4,19.90,dinheiro
+27,2026-11-04,Queijo 500g,Laticinios,6,24.50,credito
+28,2026-11-05,Banana kg,Hortifruti,1,6.99,credito
+29,2026-11-05,Arroz 5kg,Mercearia,3,28.90,dinheiro
+30,2026-11-05,Queijo 500g,Laticinios,1,24.50,credito
+31,2026-11-05,Refrigerante 2L,Bebidas,6,9.49,debito
+32,2026-11-05,Leite 1L,Laticinios,6,5.29,dinheiro
+33,2026-11-05,Tomate kg,Hortifruti,6,9.80,dinheiro
+34,2026-11-05,Cafe 500g,Mercearia,3,19.90,credito
+35,2026-11-06,Leite 1L,Laticinios,6,5.29,
+36,2026-11-06,Refrigerante 2L,Bebidas,4,9.49,dinheiro
+37,2026-11-06,Banana kg,Hortifruti,2,6.99,credito
+38,2026-11-06,Sabao em po 1kg,Limpeza,4,14.90,pix
+39,2026-11-06,Arroz 5kg,Mercearia,1,28.90,credito
+40,2026-11-06,Cafe 500g,Mercearia,6,19.90,dinheiro
+41,2026-11-07,Refrigerante 2L,Bebidas,1,9.49,dinheiro
+42,2026-11-07,Tomate kg,Hortifruti,5,9.80,dinheiro
+43,2026-11-07,Sabao em po 1kg,Limpeza,3,14.90,pix
+44,2026-11-07,Feijao 1kg,Mercearia,6,8.49,debito
+45,2026-11-07,Banana kg,Hortifruti,1,6.99,debito
+46,2026-11-07,Tomate kg,Hortifruti,2,9.80,dinheiro
+47,2026-11-07,Arroz 5kg,Mercearia,6,28.90,
+48,2026-11-08,Sabao em po 1kg,Limpeza,2,14.90,pix
+49,2026-11-08,Queijo 500g,Laticinios,6,24.50,credito
+50,2026-11-08,Cafe 500g,Mercearia,3,19.90,credito
+51,2026-11-08,Sabao em po 1kg,Limpeza,5,14.90,pix
+52,2026-11-08,Refrigerante 2L,Bebidas,3,9.49,dinheiro
+53,2026-11-08,Arroz 5kg,Mercearia,1,28.90,debito
+54,2026-11-08,Queijo 500g,Laticinios,2,24.50,pix
+55,2026-11-09,Leite 1L,,5,5.29,pix
+56,2026-11-09,Feijao 1kg,Mercearia,6,8.49,dinheiro
+57,2026-11-09,Feijao 1kg,Mercearia,5,8.49,credito
+58,2026-11-09,Cafe 500g,Mercearia,6,19.90,dinheiro
+59,2026-11-09,Sabao em po 1kg,Limpeza,2,14.90,debito
+60,2026-11-09,Sabao em po 1kg,Limpeza,5,14.90,dinheiro
+61,2026-11-10,Leite 1L,Laticinios,5,5.29,credito
+62,2026-11-10,Queijo 500g,Laticinios,4,24.50,debito
+63,2026-11-10,Detergente,Limpeza,5,2.79,dinheiro
+64,2026-11-10,Feijao 1kg,Mercearia,2,8.49,credito
+65,2026-11-10,Feijao 1kg,Mercearia,3,8.49,pix
+66,2026-11-10,Refrigerante 2L,Bebidas,5,9.49,credito
+67,2026-11-10,Refrigerante 2L,,2,9.49,pix
+68,2026-11-11,Feijao 1kg,Mercearia,6,8.49,pix
+69,2026-11-11,Leite 1L,Laticinios,1,5.29,pix
+70,2026-11-11,Banana kg,Hortifruti,1,6.99,credito
+71,2026-11-11,Queijo 500g,Laticinios,6,24.50,dinheiro
+72,2026-11-11,Leite 1L,Laticinios,5,5.29,credito
+73,2026-11-11,Refrigerante 2L,Bebidas,5,9.49,dinheiro
+74,2026-11-11,Leite 1L,Laticinios,4,5.29,dinheiro
+75,2026-11-12,Leite 1L,Laticinios,1,5.29,pix
+76,2026-11-12,Tomate kg,Hortifruti,3,9.80,dinheiro
+77,2026-11-12,Tomate kg,Hortifruti,4,9.80,pix
+78,2026-11-12,Feijao 1kg,Mercearia,1,8.49,dinheiro
+79,2026-11-12,Banana kg,Hortifruti,1,6.99,credito
+80,2026-11-12,Leite 1L,Laticinios,2,5.29,dinheiro
+81,2026-11-13,Cafe 500g,Mercearia,4,19.90,credito
+82,2026-11-13,Queijo 500g,Laticinios,4,24.50,credito
+83,2026-11-13,Feijao 1kg,Mercearia,4,8.49,pix
+84,2026-11-13,Arroz 5kg,,6,28.90,pix
+84,2026-11-13,Arroz 5kg,,6,28.90,pix
+85,2026-11-13,Feijao 1kg,Mercearia,2,8.49,credito
+86,2026-11-13,Tomate kg,Hortifruti,4,9.80,dinheiro
+87,2026-11-13,Leite 1L,Laticinios,4,5.29,pix
+87,2026-11-13,Leite 1L,Laticinios,4,5.29,pix
+88,2026-11-14,Cafe 500g,Mercearia,4,19.90,pix
+89,2026-11-14,Tomate kg,Hortifruti,3,9.80,dinheiro
+90,2026-11-14,Queijo 500g,Laticinios,4,24.50,dinheiro
+91,2026-11-14,Cafe 500g,Mercearia,2,19.90,debito
+92,2026-11-14,Leite 1L,Laticinios,1,5.29,pix
+93,2026-11-14,Banana kg,Hortifruti,1,6.99,pix
+94,2026-11-14,Refrigerante 2L,Bebidas,4,9.49,credito
+95,2026-11-15,Arroz 5kg,Mercearia,5,28.90,pix
+96,2026-11-15,Cafe 500g,Mercearia,1,19.90,pix
+97,2026-11-15,Leite 1L,Laticinios,4,5.29,pix
+98,2026-11-15,Refrigerante 2L,,2,9.49,pix
+99,2026-11-15,Refrigerante 2L,Bebidas,1,9.49,dinheiro
+100,2026-11-15,Refrigerante 2L,Bebidas,5,9.49,debito
+101,2026-11-16,Queijo 500g,Laticinios,2,24.50,debito
+102,2026-11-16,Leite 1L,Laticinios,3,5.29,dinheiro
+103,2026-11-16,Cafe 500g,Mercearia,6,19.90,debito
+104,2026-11-16,Detergente,Limpeza,3,2.79,pix
+105,2026-11-16,Arroz 5kg,Mercearia,4,28.90,pix
+106,2026-11-16,Feijao 1kg,Mercearia,5,8.49,credito
+107,2026-11-16,Sabao em po 1kg,Limpeza,3,14.90,credito
+108,2026-11-17,Banana kg,Hortifruti,1,6.99,credito
+109,2026-11-17,Banana kg,Hortifruti,3,6.99,credito
+110,2026-11-17,Detergente,Limpeza,5,2.79,
+111,2026-11-17,Refrigerante 2L,Bebidas,6,9.49,pix
+112,2026-11-17,Sabao em po 1kg,Limpeza,3,14.90,pix
+113,2026-11-17,Cafe 500g,Mercearia,3,19.90,pix
+114,2026-11-17,Feijao 1kg,Mercearia,6,8.49,credito
+115,2026-11-18,Queijo 500g,Laticinios,3,24.50,credito
+116,2026-11-18,Banana kg,Hortifruti,2,6.99,debito
+117,2026-11-18,Sabao em po 1kg,Limpeza,-2,14.90,debito
+118,2026-11-18,Arroz 5kg,Mercearia,1,28.90,dinheiro
+119,2026-11-18,Queijo 500g,Laticinios,1,24.50,
+120,2026-11-18,Banana kg,Hortifruti,2,6.99,debito
+121,2026-11-19,Cafe 500g,Mercearia,6,19.90,dinheiro
+122,2026-11-19,Sabao em po 1kg,Limpeza,6,14.90,dinheiro
+123,2026-11-19,Sabao em po 1kg,Limpeza,1,14.90,pix
+124,2026-11-19,Feijao 1kg,Mercearia,6,8.49,credito
+125,2026-11-19,Sabao em po 1kg,Limpeza,1,14.90,debito
+126,2026-11-19,Refrigerante 2L,Bebidas,5,9.49,credito
+127,2026-11-19,Tomate kg,Hortifruti,2,9.80,pix
+128,2026-11-20,Queijo 500g,Laticinios,3,24.50,pix
+129,2026-11-20,Banana kg,Hortifruti,2,6.99,credito
+130,2026-11-20,Feijao 1kg,Mercearia,3,8.49,dinheiro
+131,2026-11-20,Refrigerante 2L,Bebidas,6,9.49,credito
+132,2026-11-20,Leite 1L,Laticinios,2,5.29,credito
+133,2026-11-20,Tomate kg,Hortifruti,1,9.80,credito
+134,2026-11-20,Banana kg,Hortifruti,4,6.99,credito
+135,2026-11-21,Queijo 500g,Laticinios,2,24.50,pix
+136,2026-11-21,Tomate kg,Hortifruti,1,9.80,dinheiro
+137,2026-11-21,Leite 1L,Laticinios,2,5.29,dinheiro
+138,2026-11-21,Banana kg,Hortifruti,3,6.99,credito
+139,2026-11-21,Leite 1L,Laticinios,1,5.29,credito
+140,2026-11-21,Tomate kg,Hortifruti,3,9.80,debito
+141,2026-11-22,Feijao 1kg,Mercearia,3,8.49,debito
+142,2026-11-22,Sabao em po 1kg,Limpeza,4,14.90,debito
+143,2026-11-22,Arroz 5kg,Mercearia,1,28.90,debito
+144,2026-11-22,Cafe 500g,Mercearia,5,19.90,debito
+145,2026-11-22,Arroz 5kg,Mercearia,1,28.90,dinheiro
+146,2026-11-22,Banana kg,Hortifruti,6,6.99,debito
+147,2026-11-22,Tomate kg,Hortifruti,5,9.80,pix
+148,2026-11-23,Tomate kg,Hortifruti,5,9.80,credito
+149,2026-11-23,Queijo 500g,Laticinios,1,24.50,dinheiro
+150,2026-11-23,Arroz 5kg,Mercearia,5,28.90,credito
+151,2026-11-23,Banana kg,Hortifruti,4,6.99,pix
+152,2026-11-23,Banana kg,Hortifruti,5,6.99,debito
+153,2026-11-23,Feijao 1kg,Mercearia,6,8.49,debito
+154,2026-11-23,Sabao em po 1kg,Limpeza,3,14.90,dinheiro
+155,2026-11-24,Banana kg,Hortifruti,4,6.99,debito
+156,2026-11-24,Sabao em po 1kg,Limpeza,2,14.90,credito
+157,2026-11-24,Tomate kg,Hortifruti,6,9.80,dinheiro
+158,2026-11-24,Cafe 500g,Mercearia,5,19.90,debito
+159,2026-11-24,Tomate kg,Hortifruti,5,9.80,pix
+160,2026-11-24,Queijo 500g,Laticinios,3,24.50,credito
+161,2026-11-25,Tomate kg,Hortifruti,5,9.80,debito
+162,2026-11-25,Detergente,Limpeza,4,2.79,dinheiro
+163,2026-11-25,Leite 1L,Laticinios,5,5.29,dinheiro
+164,2026-11-25,Cafe 500g,Mercearia,6,19.90,pix
+165,2026-11-25,Queijo 500g,Laticinios,5,24.50,
+166,2026-11-25,Feijao 1kg,Mercearia,2,8.49,debito
+167,2026-11-25,Leite 1L,Laticinios,2,5.29,credito
+168,2026-11-26,Arroz 5kg,Mercearia,1,28.90,credito
+169,2026-11-26,Detergente,Limpeza,5,2.79,pix
+170,2026-11-26,Detergente,Limpeza,4,2.79,credito
+171,2026-11-26,Tomate kg,Hortifruti,4,9.80,dinheiro
+172,2026-11-26,Leite 1L,Laticinios,2,5.29,pix
+173,2026-11-26,Feijao 1kg,Mercearia,4,8.49,credito
+174,2026-11-26,Cafe 500g,Mercearia,6,19.90,dinheiro
+175,2026-11-27,Arroz 5kg,Mercearia,5,28.90,credito
+176,2026-11-27,Feijao 1kg,Mercearia,4,8.49,credito
+177,2026-11-27,Detergente,Limpeza,6,2.79,debito
+178,2026-11-27,Detergente,Limpeza,5,2.79,dinheiro
+179,2026-11-27,Sabao em po 1kg,Limpeza,4,14.90,credito
+180,2026-11-27,Detergente,Limpeza,4,2.79,debito
+181,2026-11-28,Leite 1L,Laticinios,6,5.29,debito
+182,2026-11-28,Sabao em po 1kg,Limpeza,4,14.90,credito
+183,2026-11-28,Queijo 500g,Laticinios,4,24.50,pix
+184,2026-11-28,Queijo 500g,Laticinios,2,24.50,debito
+185,2026-11-28,Banana kg,Hortifruti,3,6.99,pix
+186,2026-11-28,Cafe 500g,Mercearia,2,19.90,credito
+187,2026-11-28,Tomate kg,Hortifruti,6,9.80,credito
+188,2026-11-29,Leite 1L,Laticinios,1,5.29,dinheiro
+189,2026-11-29,Tomate kg,Hortifruti,3,9.80,dinheiro
+190,2026-11-29,Tomate kg,Hortifruti,1,9.80,credito
+191,2026-11-29,Tomate kg,Hortifruti,4,9.80,pix
+192,2026-11-29,Refrigerante 2L,Bebidas,4,9.49,dinheiro
+193,2026-11-29,Arroz 5kg,Mercearia,3,28.90,debito
+194,2026-11-29,Tomate kg,Hortifruti,4,9.80,credito
+195,2026-11-30,Detergente,Limpeza,2,2.79,debito
+195,2026-11-30,Detergente,Limpeza,2,2.79,debito
+196,2026-11-30,Tomate kg,Hortifruti,4,9.80,pix
+197,2026-11-30,Tomate kg,Hortifruti,3,9.80,dinheiro
+198,2026-11-30,Cafe 500g,Mercearia,4,19.90,credito
+199,2026-11-30,Refrigerante 2L,Bebidas,5,9.49,pix
+200,2026-11-30,Tomate kg,Hortifruti,5,9.80,pix
