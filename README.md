@@ -25,9 +25,20 @@ uvicorn main:app --reload
 
 Depois abra http://127.0.0.1:8000/docs para testar as rotas.
 
+## Como testar
+
+Com o ambiente virtual ativado e as dependências instaladas:
+
+```bash
+pytest -v
+```
+
+Os testes ficam em `tests/` e cobrem as rotas de leitura: verificação da API,
+listagem, busca por id e a resposta 404 para um dataset que não existe.
+
 ## Tecnologias
 
-Python, FastAPI, Pydantic e Uvicorn.
+Python, FastAPI, Pydantic, Uvicorn e pytest.
 
 ## Situação atual
 
@@ -37,5 +48,5 @@ O dataset de exemplo usa dados fictícios, criados para estudo.
 ## Próximos passos
 
 - Guardar os dados em PostgreSQL
-- Escrever testes automatizados
+- Testar o cadastro de datasets (`POST`)
 - Analisar a qualidade dos arquivos com pandas
