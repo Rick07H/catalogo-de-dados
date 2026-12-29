@@ -16,6 +16,20 @@ A ideia é responder, antes de usar um dado: o que ele é e posso confiar nele?
 
 ## Como rodar
 
+Precisa de Python 3 e Docker.
+
+**1. Suba o banco.** Copie o modelo de configuração e troque a senha dentro do `.env`:
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+Na primeira vez, o banco já cria as tabelas (`db/schema.sql`) e cadastra um dataset
+de exemplo (`db/seed.sql`).
+
+**2. Suba a API:**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -27,7 +41,7 @@ Depois abra http://127.0.0.1:8000/docs para testar as rotas.
 
 ## Como testar
 
-Com o ambiente virtual ativado e as dependências instaladas:
+Com o banco no ar, o ambiente virtual ativado e as dependências instaladas:
 
 ```bash
 pytest -v
@@ -35,18 +49,18 @@ pytest -v
 
 Os testes ficam em `tests/` e cobrem todas as rotas: verificação da API, listagem,
 busca por id e cadastro, além das respostas de erro 404 (dataset não existe)
-e 409 (id já cadastrado).
+e 409 (id já cadastrado). O teste de cadastro apaga do banco o que gravou.
 
 ## Tecnologias
 
-Python, FastAPI, Pydantic, Uvicorn e pytest.
+Python, FastAPI, Pydantic, Uvicorn, PostgreSQL, psycopg, Docker e pytest.
 
 ## Situação atual
 
-Primeira versão: os dados ficam em memória e se perdem quando a API reinicia.
+Os dados ficam em PostgreSQL, em duas tabelas: `dataset` e `dataset_column`, ligadas
+por chave estrangeira. O cadastro grava nas duas em uma única transação.
 O dataset de exemplo usa dados fictícios, criados para estudo.
 
 ## Próximos passos
 
-- Guardar os dados em PostgreSQL
 - Analisar a qualidade dos arquivos com pandas
