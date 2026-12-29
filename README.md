@@ -33,8 +33,9 @@ Com o ambiente virtual ativado e as dependências instaladas:
 pytest -v
 ```
 
-Os testes ficam em `tests/` e cobrem as rotas de leitura: verificação da API,
-listagem, busca por id e a resposta 404 para um dataset que não existe.
+Os testes ficam em `tests/` e cobrem todas as rotas: verificação da API, listagem,
+busca por id e cadastro, além das respostas de erro 404 (dataset não existe)
+e 409 (id já cadastrado).
 
 ## Tecnologias
 
@@ -48,5 +49,4 @@ O dataset de exemplo usa dados fictícios, criados para estudo.
 ## Próximos passos
 
 - Guardar os dados em PostgreSQL
-- Testar o cadastro de datasets (`POST`)
 - Analisar a qualidade dos arquivos com pandas

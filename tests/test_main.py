@@ -22,3 +22,27 @@ def test_get_dataset():
     response = client.get('/datasets/1')
     assert response.status_code == 200
     assert response.json()["id"] == 1
+
+new_dataset = {
+    "id": 2,
+    "name": "Novo Dataset",
+    "description": "Descrição do novo dataset",
+    "file_format": "CSV",
+    "source": "Dados fictícios, criados para estudo",
+    "columns": [
+        {"name": "Produto", "data_type": "texto", "nullable": False}
+    ],
+    "row_count": 204
+}
+
+def test_create_dataset():
+    response = client.post("/datasets", json=new_dataset)
+    assert response.status_code == 200
+    assert response.json() == new_dataset
+
+def test_create_duplicate_dataset():
+    # O id 1 já vem cadastrado, então o teste não depende de outro ter rodado antes
+    duplicate = {**new_dataset, "id": 1}
+    response = client.post("/datasets", json=duplicate)
+    assert response.status_code == 409
+    assert response.json() == {"detail": "Dataset já existe"}
