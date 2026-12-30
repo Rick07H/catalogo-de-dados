@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de vendas · novembro de 2026</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f5f5f4; --surface: #ffffff; --line: #e2e2e0;
+    --ink: #191919; --ink-2: #5f5f5f; --series: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #111111; --surface: #191919; --line: #333333;
+            --ink: #efefef; --ink-2: #a6a6a6; --series: #338ced; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0; }
+  h2 { font-size: 1.05rem; margin: 0; }
+  p { margin: 0; }
+  .muted { color: var(--ink-2); font-size: .9rem; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
+  .numbers { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; margin: 24px 0 16px; gap: 20px; }
+  .numbers dt { color: var(--ink-2); font-size: .9rem; }
+  .numbers dd { margin: 0; font-size: 1.6rem; font-weight: 600; line-height: 1.3; }
+  .numbers .hero dd { font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1.1; }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .bars { margin-top: 16px; }
+  .bar { display: grid; grid-template-columns: 124px 1fr; gap: 10px; align-items: center; min-height: 32px; border-radius: 4px; }
+  .bar span:first-child { font-size: .9rem; }
+  .track { display: flex; align-items: center; gap: 8px; }
+  .fill { height: 18px; background: var(--series); border-radius: 0 4px 4px 0; flex: none; }
+  .value { font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar:hover .fill, .bar:focus-visible .fill { filter: brightness(1.15); }
+  #days { position: relative; margin-top: 16px; }
+  svg { display: block; width: 100%; height: 300px; overflow: visible; }
+  svg text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface);
+         padding: 6px 10px; border-radius: 6px; font-size: .85rem; z-index: 1; }
+  #tip strong { display: block; }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; font-size: .9rem; color: var(--ink-2); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: .9rem; }
+  th, td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  button { font: inherit; padding: 8px 16px; margin-top: 12px; border-radius: 6px;
+           border: 1px solid var(--ink-2); background: transparent; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  @media (max-width: 800px) {
+    .charts { grid-template-columns: 1fr; }
+    .numbers { grid-template-columns: 1fr 1fr; }
+    .numbers .hero { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Painel de vendas</h1>
+  <p class="muted"><span id="period"></span>Dados fictícios, criados para estudo.</p>
+
+  <div id="status" class="panel" role="status" style="margin-top:24px">
+    <p id="message">Carregando as vendas…</p>
+    <button id="retry" hidden>Tentar de novo</button>
+  </div>
+
+  <div id="content" hidden>
+    <dl class="panel numbers">
+      <div class="hero"><dt>Faturamento</dt><dd id="revenue"></dd></div>
+      <div><dt>Vendas</dt><dd id="count"></dd></div>
+      <div><dt>Valor médio por venda</dt><dd id="average"></dd></div>
+      <div><dt>Vendas a corrigir</dt><dd id="to-fix"></dd></div>
+    </dl>
+
+    <div class="charts">
+      <section class="panel">
+        <h2>Faturamento por produto</h2>
+        <p class="muted">Em reais. Não é lucro: o arquivo não tem o custo.</p>
+        <div id="products" class="bars"></div>
+        <details><summary>Ver em tabela</summary><div class="scroll" id="products-table"></div></details>
+      </section>
+      <section class="panel">
+        <h2>Faturamento por dia</h2>
+        <p class="muted">Em reais. Passe o mouse ou use as setas para ver cada dia.</p>
+        <div id="days"></div>
+        <details><summary>Ver em tabela</summary><div class="scroll" id="days-table"></div></details>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Qualidade dos dados</h2>
+      <p class="muted" id="quality-text"></p>
+      <div class="scroll" id="issues-table"></div>
+    </section>
+  </div>
+  <div id="tip" hidden></div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const shortDate = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
+
+// Cria um elemento. O texto entra por textContent, nunca como HTML:
+// um nome de produto vindo do arquivo não consegue injetar código na página.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function showTip(x, y, title, text) {
+  const tip = $("tip");
+  tip.replaceChildren(el("strong", { textContent: title }), text);
+  tip.hidden = false;
+  const box = tip.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - box.width - 8)) + "px";
+  tip.style.top = Math.max(8, y - box.height - 10) + "px";
+}
+const hideTip = () => { $("tip").hidden = true; };
+
+function table(target, headers, rows) {
+  const cell = (tag) => (value, i) =>
+    el(tag, { textContent: value, className: headers[i].num ? "num" : "" });
+  $(target).replaceChildren(el("table", {},
+    el("thead", {}, el("tr", {}, ...headers.map((h) => h.name).map(cell("th")))),
+    el("tbody", {}, ...rows.map((row) => el("tr", {}, ...row.map(cell("td")))))));
+}
+
+function drawProducts(items) {
+  const max = Math.max(...items.map((p) => p.faturamento));
+  $("products").replaceChildren(...items.map((p) => {
+    const fill = el("div", { className: "fill" });
+    // 72% no máximo, para sobrar espaço para o valor ao lado da barra
+    fill.style.width = (p.faturamento / max) * 72 + "%";
+    const row = el("div", { className: "bar", tabIndex: 0 },
+      el("span", { textContent: p.produto }),
+      el("div", { className: "track" }, fill,
+        el("span", { className: "value", textContent: Math.round(p.faturamento).toLocaleString("pt-BR") })));
+    const tip = (x, y) => showTip(x, y, money(p.faturamento), `${p.produto}: ${p.unidades} unidades`);
+    row.onpointermove = (e) => tip(e.clientX, e.clientY);
+    row.onfocus = () => { const r = fill.getBoundingClientRect(); tip(r.right, r.top); };
+    row.onpointerleave = row.onblur = hideTip;
+    return row;
+  }));
+  table("products-table",
+    [{ name: "Produto" }, { name: "Unidades", num: true }, { name: "Faturamento", num: true }],
+    items.map((p) => [p.produto, p.unidades, money(p.faturamento)]));
+}
+
+function drawDays(items) {
+  const box = $("days");
+  const width = box.clientWidth, height = 300, left = 36, right = 12, top = 12, bottom = 28;
+  const step = 100;
+  const max = Math.ceil(Math.max(...items.map((d) => d.faturamento)) / step) * step;
+  const x = (i) => left + (i * (width - left - right)) / Math.max(items.length - 1, 1);
+  const y = (v) => top + (1 - v / max) * (height - top - bottom);
+  const svgEl = (tag, attrs, text) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, tabindex: 0, role: "img",
+    "aria-label": "Linha do faturamento por dia. Os valores estão na tabela abaixo." });
+  for (let v = 0; v <= max; v += step) {
+    svg.append(svgEl("line", { x1: left, x2: width - right, y1: y(v), y2: y(v), stroke: "var(--line)" }),
+               svgEl("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" }, v));
+  }
+  items.forEach((d, i) => {
+    if (i % 7 === 0) svg.append(svgEl("text", { x: x(i), y: height - 6, "text-anchor": i ? "middle" : "start" }, shortDate(d.data_venda)));
+  });
+  svg.append(svgEl("polyline", { points: items.map((d, i) => `${x(i)},${y(d.faturamento)}`).join(" "),
+    fill: "none", stroke: "var(--series)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+  const cursor = svgEl("line", { y1: top, y2: height - bottom, stroke: "var(--ink-2)", visibility: "hidden" });
+  const dot = svgEl("circle", { r: 5, fill: "var(--series)", stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" });
+  svg.append(cursor, dot);
+  let current = 0;
+  const select = (i) => {
+    current = Math.max(0, Math.min(items.length - 1, i));
+    const d = items[current], px = x(current), py = y(d.faturamento);
+    cursor.setAttribute("x1", px); cursor.setAttribute("x2", px);
+    dot.setAttribute("cx", px); dot.setAttribute("cy", py);
+    cursor.setAttribute("visibility", "visible"); dot.setAttribute("visibility", "visible");
+    const r = svg.getBoundingClientRect();
+    showTip(r.left + px, r.top + py, money(d.faturamento), `${shortDate(d.data_venda)}: ${d.vendas} vendas`);
+  };
+  const clear = () => { hideTip(); cursor.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); };
+  svg.onpointermove = (e) => {
+    const px = e.clientX - svg.getBoundingClientRect().left;
+    select(Math.round(((px - left) / (width - left - right)) * (items.length - 1)));
+  };
+  svg.onfocus = () => select(current);
+  svg.onkeydown = (e) => {
+    const move = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (move) { e.preventDefault(); select(current + move); }
+  };
+  svg.onpointerleave = svg.onblur = clear;
+  box.replaceChildren(svg);
+}
+
+function draw(data) {
+  $("revenue").textContent = money(data.faturamento);
+  $("count").textContent = data.vendas;
+  $("average").textContent = money(data.valor_medio);
+  $("to-fix").textContent = data.vendas_a_corrigir;
+  const days = data.por_dia;
+  $("period").textContent = `${shortDate(days[0].data_venda)} a ${shortDate(days.at(-1).data_venda)}/${days[0].data_venda.slice(0, 4)}. `;
+
+  drawProducts(data.por_produto);
+  drawDays(days);
+  table("days-table", [{ name: "Dia" }, { name: "Vendas", num: true }, { name: "Faturamento", num: true }],
+    days.map((d) => [shortDate(d.data_venda), d.vendas, money(d.faturamento)]));
+
+  const total = data.problemas.reduce((sum, p) => sum + p.quantidade, 0);
+  $("quality-text").textContent = `${total} problemas no arquivo original. As cópias foram removidas. ` +
+    `Vendas com valor inválido (${data.vendas_a_confirmar}) não somam no faturamento até alguém confirmar.`;
+  const meaning = { Unicidade: "Linha ou id repetido", Completude: "Valor não preenchido",
+    Validade: "Valor que não faz sentido", "Consistência": "Mesmo produto com valores diferentes" };
+  table("issues-table", [{ name: "Problema" }, { name: "Coluna" }, { name: "Quantidade", num: true }],
+    data.problemas.map((p) => [meaning[p.medida], p.coluna, p.quantidade]));
+}
+
+let lastData;
+async function load() {
+  $("status").hidden = false; $("content").hidden = true; $("retry").hidden = true;
+  $("message").textContent = "Carregando as vendas…";
+  try {
+    const response = await fetch("/vendas/resumo");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!data.vendas) {
+      $("message").textContent = "O arquivo não tem nenhuma venda para mostrar.";
+      return;
+    }
+    // Mostra antes de desenhar: o gráfico precisa medir a largura da tela
+    $("status").hidden = true; $("content").hidden = false;
+    draw(data);
+    lastData = data;
+  } catch (error) {
+    console.error(error);
+    $("content").hidden = true; $("status").hidden = false; $("retry").hidden = false;
+    $("message").textContent = "Não foi possível carregar as vendas. Confira se a API está no ar.";
+  }
+}
+$("retry").onclick = load;
+addEventListener("resize", () => { if (lastData) drawDays(lastData.por_dia); });
+load();
+</script>
+</body>
+</html>

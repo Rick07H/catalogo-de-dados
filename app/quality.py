@@ -1,14 +1,20 @@
 """Mede a qualidade do vendas.csv e gera duas tabelas para um painel de BI.
 
-Uso: python quality.py
+Uso: python -m app.quality
 O arquivo de origem nunca é alterado.
 """
 from pathlib import Path
 
 import pandas as pd
 
-SOURCE = Path("dados/vendas.csv")
-OUTPUT = Path("relatorios")
+# Caminhos a partir da raiz do projeto, para funcionar de qualquer pasta
+ROOT = Path(__file__).parent.parent
+SOURCE = ROOT / "dados" / "vendas.csv"
+OUTPUT = ROOT / "relatorios"
+
+
+def load_sales() -> pd.DataFrame:
+    return pd.read_csv(SOURCE)
 
 
 def find_issues(sales: pd.DataFrame) -> pd.DataFrame:
@@ -68,7 +74,7 @@ def build_sales(sales: pd.DataFrame, issues: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
-    sales = pd.read_csv(SOURCE)
+    sales = load_sales()
     issues = find_issues(sales)
     clean = build_sales(sales, issues)
 

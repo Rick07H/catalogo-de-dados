@@ -1,7 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
-from database import get_connection
-from main import app
+
+from app.database import get_connection
+from app.main import app
 
 client = TestClient(app)
 
@@ -57,3 +58,8 @@ def test_create_duplicate_dataset():
     response = client.post("/datasets", json=duplicate)
     assert response.status_code == 409
     assert response.json() == {"detail": "Dataset já existe"}
+
+def test_create_dataset_with_huge_row_count():
+    # Maior que o int do PostgreSQL: deve ser recusado antes de chegar ao banco
+    response = client.post("/datasets", json={**new_dataset, "row_count": 3_000_000_000})
+    assert response.status_code == 422

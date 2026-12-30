@@ -5,6 +5,8 @@ de onde veio, quais colunas tem e de que tipo.
 
 A ideia é responder, antes de usar um dado: o que ele é e posso confiar nele?
 
+![Painel de vendas com faturamento, gráficos por produto e por dia, e qualidade dos dados](docs/painel.png)
+
 ## Endpoints
 
 | Método | Caminho | O que faz |
@@ -13,6 +15,24 @@ A ideia é responder, antes de usar um dado: o que ele é e posso confiar nele?
 | GET | `/datasets` | Lista todos os datasets |
 | GET | `/datasets/{dataset_id}` | Busca um dataset por id (404 se não existir) |
 | POST | `/datasets` | Cadastra um dataset (409 se o id já existir) |
+| GET | `/vendas/resumo` | Números do painel, em JSON |
+| GET | `/painel` | Página do painel de vendas |
+
+## Estrutura
+
+```
+app/
+  main.py        cria a API e liga as rotas
+  routes/        o que cada endereço responde
+  schemas.py     formato e limites dos dados recebidos
+  database.py    conexão com o PostgreSQL
+  quality.py     regras de qualidade
+  sales.py       cálculos do painel
+  static/        página do painel
+dados/           arquivo de origem, nunca alterado
+db/              criação das tabelas e carga inicial
+tests/           testes automáticos
+```
 
 ## Como rodar
 
@@ -34,17 +54,18 @@ de exemplo (`db/seed.sql`).
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
-uvicorn main:app --reload
+uvicorn app.main:app --reload
 ```
 
-Depois abra http://127.0.0.1:8000/docs para testar as rotas.
+Depois abra http://127.0.0.1:8000/docs para testar as rotas e
+http://127.0.0.1:8000/painel para ver o painel. O painel lê o CSV e não precisa do banco.
 
 ## Análise de qualidade
 
-O `quality.py` confere o `dados/vendas.csv` (não precisa do banco nem da API no ar):
+O `app/quality.py` confere o `dados/vendas.csv` (não precisa do banco nem da API no ar):
 
 ```bash
-python quality.py
+python -m app.quality
 ```
 
 | Medida | O que procura |
@@ -70,9 +91,11 @@ Com o banco no ar, o ambiente virtual ativado e as dependências instaladas:
 pytest -v
 ```
 
-Os testes ficam em `tests/` e cobrem todas as rotas: verificação da API, listagem,
-busca por id e cadastro, além das respostas de erro 404 (dataset não existe)
-e 409 (id já cadastrado). O teste de cadastro apaga do banco o que gravou.
+Os testes ficam em `tests/`:
+
+- `test_api.py`: rotas do catálogo, incluindo os erros 404, 409 e 422. Precisa do banco.
+- `test_quality.py`: cada regra de qualidade, com vendas pequenas criadas no próprio teste.
+- `test_dashboard.py`: números do painel e abertura da página.
 
 ## Tecnologias
 
@@ -86,4 +109,4 @@ O dataset de exemplo usa dados fictícios, criados para estudo.
 
 ## Próximos passos
 
-- Mostrar o resultado da análise de qualidade em um painel
+- Incluir o custo dos produtos, para o painel mostrar lucro além de faturamento
