@@ -39,6 +39,29 @@ uvicorn main:app --reload
 
 Depois abra http://127.0.0.1:8000/docs para testar as rotas.
 
+## Análise de qualidade
+
+O `quality.py` confere o `dados/vendas.csv` (não precisa do banco nem da API no ar):
+
+```bash
+python quality.py
+```
+
+| Medida | O que procura |
+|---|---|
+| Unicidade | Linhas repetidas e ids repetidos |
+| Completude | Valores não preenchidos |
+| Validade | Quantidade ou preço zero ou negativo, e datas inválidas |
+| Consistência | O mesmo produto com preços ou categorias diferentes |
+
+O resultado vai para a pasta `relatorios/`, em dois arquivos prontos para um painel de BI:
+
+- `problemas.csv`: uma linha por problema encontrado, com o motivo.
+- `vendas_tratadas.csv`: as vendas sem cópias. As que têm valor inválido continuam na
+  tabela, marcadas em `a_confirmar`, e não somam no faturamento.
+
+O arquivo de origem nunca é alterado.
+
 ## Como testar
 
 Com o banco no ar, o ambiente virtual ativado e as dependências instaladas:
@@ -53,7 +76,7 @@ e 409 (id já cadastrado). O teste de cadastro apaga do banco o que gravou.
 
 ## Tecnologias
 
-Python, FastAPI, Pydantic, Uvicorn, PostgreSQL, psycopg, Docker e pytest.
+Python, FastAPI, Pydantic, Uvicorn, PostgreSQL, psycopg, pandas, Docker e pytest.
 
 ## Situação atual
 
@@ -63,4 +86,4 @@ O dataset de exemplo usa dados fictícios, criados para estudo.
 
 ## Próximos passos
 
-- Analisar a qualidade dos arquivos com pandas
+- Mostrar o resultado da análise de qualidade em um painel
